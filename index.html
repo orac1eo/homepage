@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="Leo Fang. CEO at FlowingGrid Tech, infrastructure research at ABCDE Capital. Interested in blockchain, applied cryptography and zero-knowledge proofs."
+    />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Leo Fang</title>
+  </head>
+  <body>
+    <div class="page">
+      <header class="masthead">
+        <h1 class="name">Leo Fang<span class="mark" aria-hidden="true">.</span></h1>
+        <nav aria-label="Sections">
+          <a href="#about">About</a>
+          <a href="#projects">Project</a>
+          <a href="#writing">Writing</a>
+        </nav>
+      </header>
+
+      <img
+        class="banner"
+        src="assets/banner-photo.jpg"
+        alt="A small white horse standing in a shaft of light above a glowing horizon."
+        width="1920"
+        height="640"
+      />
+
+      <main>
+        <!-- CONTENT START
+             Everything between these two markers is draft copy taken from the
+             outdated resume. Replace it wholesale when the new profile arrives.
+             Structure to keep: About / Projects / Writing. -->
+
+        <section aria-labelledby="about">
+          <h2 class="label" id="about"><span class="index">[1]</span> About</h2>
+          <p>
+            I believe a civilization beyond the singularity will need a new philosophy of mind and a new
+            economics. Developing both may be the defining intellectual project of our time. The best way
+            I know to make an idea manifest is to build a company around it.
+          </p>
+          <p>
+            I founded <a href="https://x.com/DaedalusRsch">Daedalus Research</a> to explore the economic value of
+            prediction. We began as market makers on Polymarket, generating $500M in trading volume. Our focus
+            today is on how better forecasts can help companies build more resilient balance sheets.
+          </p>
+          <p>
+            My research centers on two questions.
+          </p>
+          <ul class="questions">
+            <li>
+              <strong>General Forecasting Models.</strong> How can we train and reliably evaluate models that
+              generalize across domains, reason about multiple futures, and update their beliefs over long
+              horizons?
+            </li>
+            <li>
+              <strong>Agentic Risk Modeling.</strong> How can we identify and model the evolving tail risks of
+              autonomous agents, and what new financial primitives might we need to price and transfer them?
+            </li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="projects">
+          <h2 class="label" id="projects"><span class="index">[2]</span> Projects</h2>
+
+          <article class="entry">
+            <h3>Learning to Solve Mixed-Integer Programming</h3>
+            <span class="meta">2022 — 2023</span>
+            <p>
+              Machine learning in place of hand-designed heuristics for mixed-integer programming problems.
+            </p>
+          </article>
+
+          <article class="entry">
+            <h3>Ordinal Optimization in OpenAI Gym</h3>
+            <span class="meta">2022</span>
+            <p>
+              PPO, SAC and TD3 on MuJoCo Walker2d, with ordinal optimization used to speed up training.
+            </p>
+          </article>
+        </section>
+
+        <section aria-labelledby="writing">
+          <h2 class="label" id="writing"><span class="index">[3]</span> Writing</h2>
+          <!-- Replace with real entries: <article class="entry"><h3>Title</h3><span class="meta">Date</span></article> -->
+          <p class="empty">Nothing here yet.</p>
+        </section>
+
+        <!-- CONTENT END -->
+      </main>
+
+      <footer>
+        <p>© 2026 Leo Fang · San Francisco</p>
+        <p>Set in the system sans. One small script.</p>
+      </footer>
+    </div>
+
+    <script>
+      // Anchor links glide for 1 s with an ease-in-out curve; CSS cannot set the speed.
+      (() => {
+        const DURATION = 1000;
+        let frame = 0;
+
+        const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+        const stop = () => cancelAnimationFrame(frame);
+
+        document.addEventListener("click", (event) => {
+          const link = event.target.closest('a[href^="#"]');
+          const target = link && document.getElementById(link.hash.slice(1));
+          if (!target || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+          event.preventDefault();
+          if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+
+          const from = window.scrollY;
+          const max = document.documentElement.scrollHeight - innerHeight;
+          const to = Math.max(0, Math.min(target.getBoundingClientRect().top + from, max));
+          const start = performance.now();
+
+          stop();
+          const step = (now) => {
+            const t = Math.min((now - start) / DURATION, 1);
+            window.scrollTo({ top: from + (to - from) * ease(t), behavior: "instant" });
+            if (t < 1) frame = requestAnimationFrame(step);
+          };
+          frame = requestAnimationFrame(step);
+        });
+
+        ["wheel", "touchstart", "keydown"].forEach((type) => addEventListener(type, stop, { passive: true }));
+      })();
+    </script>
+  </body>
+</html>
