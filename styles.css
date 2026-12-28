@@ -198,6 +198,133 @@ p:has(+ .questions) { margin-bottom: 6px; }
   white-space: nowrap;
 }
 
+/* ---------- writing: article pages ---------- */
+
+/* On an article page the name links back to the homepage. */
+a.name {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+a.name:hover { color: var(--accent); }
+
+.post-title {
+  margin: 0;
+  font-size: var(--size-title);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.post-meta {
+  margin: 8px 0 32px;
+  font-family: var(--mono);
+  font-size: var(--size-data);
+  color: var(--muted);
+}
+
+/* The body uses the page's prose rules, plus what Markdown can produce. */
+.post-body h1,
+.post-body h2,
+.post-body h3,
+.post-body h4 {
+  margin: 28px 0 10px;
+  font-size: var(--size-text);
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.post-body ul,
+.post-body ol {
+  margin: 0 0 14px;
+  padding-left: 1.1em;
+  color: var(--soft);
+}
+
+.post-body li::marker { color: var(--muted); }
+
+.post-body hr {
+  margin: 32px 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.post-body blockquote {
+  margin: 0 0 14px;
+  padding-left: 1.1em;
+  border-left: 1px solid var(--rule);
+  color: var(--muted);
+}
+
+.post-body blockquote p { color: inherit; }
+
+.post-body code {
+  font-family: var(--mono);
+  font-size: var(--size-data);
+  color: var(--ink);
+}
+
+.post-body pre {
+  margin: 20px 0;
+  padding: 12px 0;
+  overflow-x: auto;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: var(--size-data);
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.post-body pre code { font-size: inherit; }
+
+.post-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 24px 0;
+}
+
+.post-body figure { margin: 24px 0; }
+
+.post-body figure img { margin: 0; }
+
+.post-body figcaption {
+  margin-top: 8px;
+  font-size: var(--size-data);
+  color: var(--muted);
+}
+
+.post-body table {
+  margin: 20px 0;
+  border-collapse: collapse;
+}
+
+.post-body th,
+.post-body td {
+  padding: 6px 12px 6px 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.post-body th {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.post-body td { color: var(--soft); }
+
+/* Display math scrolls sideways on a phone instead of widening the page. */
+.post-body math[display="block"] {
+  margin: 20px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.post-body > *:last-child { margin-bottom: 0; }
+
 /* ---------- footer ---------- */
 
 footer {
@@ -217,4 +344,5 @@ footer p { color: inherit; }
   .masthead { margin-bottom: 48px; }
   .name { font-size: 18px; }
   .entry { grid-template-columns: 1fr; }
+  .post-body table { display: block; overflow-x: auto; }
 }
